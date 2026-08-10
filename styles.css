@@ -1,0 +1,28 @@
+body {
+    font-family: 'Inter', sans-serif;
+}
+/* Custom styles to ensure no conflicts; Tailwind utilities override where needed */
+.hero-card {
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+}
+.laptop-screen {
+    border-radius: 8px 8px 0 0;
+    background: #1a202c;
+    padding: 20px;
+    position: relative;
+}
+.laptop-base {
+    height: 20px;
+    background: #2d3748;
+    border-radius: 0 0 8px 8px;
+}
+/* New styles for arrows */
+.arrow-connector {
+    display: flex;
+    align-items: center;
+}
+.arrow-connector i.fa-arrow-right {
+    flex-shrink: 0;
+}

@@ -1,0 +1,672 @@
+<!-- BUDGETS VIEW (SPA MODULE) -->
+<!-- HEADER SECTION -->
+<div class="px-6 py-6 border-b border-gray-200 bg-white">
+    <div class="max-w-7xl mx-auto flex items-center justify-between flex-wrap gap-4">
+        <div>
+            <h1 class="text-xl md:text-2xl font-bold text-gray-900 mb-1">Budgets</h1>
+            <p class="text-xs md:text-sm text-gray-600">Plan your money. Control your future.</p>
+        </div>
+        <div class="flex items-center gap-3">
+            <!-- Date Selector button -->
+            <button class="inline-flex items-center gap-2 px-3 py-2 border border-gray-300 rounded-lg hover:bg-gray-50 transition bg-white text-gray-700 font-semibold text-xs md:text-sm shadow-sm" aria-label="Select date range">
+                <i class="fas fa-calendar text-gray-400"></i>
+                <span>July 2025</span>
+                <i class="fas fa-chevron-down text-[10px]"></i>
+            </button>
+            <button id="create-new-budget" class="inline-flex items-center gap-2 px-4 py-2 bg-indigo-600 text-white font-bold rounded-lg hover:bg-indigo-700 transition shadow-md shadow-indigo-200 text-xs md:text-sm" aria-label="Create new budget">
+                <i class="fas fa-plus"></i>
+                <span>Create Budget</span>
+            </button>
+            <div class="flex items-center gap-2 border-l border-gray-200 pl-3">
+                <div class="w-8 h-8 rounded-full bg-emerald-100 flex items-center justify-center font-bold text-emerald-700 text-xs shadow-sm">
+                    KT
+                </div>
+                <div class="hidden sm:block">
+                    <p class="text-xs font-semibold text-gray-900 leading-tight">Kandarp Trail</p>
+                    <p class="text-[9px] font-bold text-indigo-600 uppercase tracking-widest leading-none">Pro Plan</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- MAIN CONTENT SECTION -->
+<div class="px-6 py-6 bg-gray-50 min-h-screen animate-fade-in">
+    <div class="max-w-7xl mx-auto space-y-3">
+
+        <!-- SECTION 1: BUDGET OVERVIEW -->
+        <div class="bg-white rounded-2xl border border-gray-200 shadow-sm p-5 md:p-6 hover:-translate-y-1 hover:shadow-md transition-all duration-300">
+            <h2 class="text-base font-bold text-gray-900 mb-4">July Budget Overview</h2>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+                <!-- Circular Indicator and Progress Message -->
+                <div class="flex items-center gap-5 bg-gray-50 rounded-xl p-4 border border-gray-200">
+                    <div class="relative w-16 h-16 flex items-center justify-center flex-shrink-0">
+                        <svg class="w-16 h-16 transform -rotate-90">
+                            <circle cx="32" cy="32" r="28" stroke="#E5E7EB" stroke-width="6" fill="transparent" />
+                            <circle cx="32" cy="32" r="28" stroke="#4F46E5" stroke-width="6" fill="transparent" stroke-dasharray="175.9" stroke-dashoffset="61.5" />
+                        </svg>
+                        <div class="absolute inset-0 flex flex-col items-center justify-center z-10">
+                            <span class="text-xs font-bold text-gray-900">65%</span>
+                            <span class="text-[8px] text-gray-400 font-bold uppercase">Used</span>
+                        </div>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-gray-800 text-sm mb-0.5">You're on track!</h3>
+                        <p class="text-xs text-gray-500 font-medium">Keep going, your spending pattern is well within normal bounds.</p>
+                    </div>
+                </div>
+
+                <!-- Stats summary columns -->
+                <div class="grid grid-cols-3 gap-3">
+                    <div class="bg-gray-50 rounded-xl p-3 text-center border border-gray-200">
+                        <p class="text-[9px] text-gray-500 font-bold uppercase tracking-wider mb-1">Total Budget</p>
+                        <p class="text-lg font-bold text-gray-900">₹48,000</p>
+                    </div>
+                    <div class="bg-gray-50 rounded-xl p-3 text-center border border-gray-200">
+                        <p class="text-[9px] text-gray-500 font-bold uppercase tracking-wider mb-1">Used</p>
+                        <p class="text-lg font-bold text-gray-950">₹31,450</p>
+                    </div>
+                    <div class="bg-emerald-50 rounded-xl p-3 text-center border border-emerald-200">
+                        <p class="text-[9px] text-emerald-700 font-bold uppercase tracking-wider mb-1">Remaining</p>
+                        <p class="text-lg font-bold text-emerald-600">₹16,550</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Status Badges Bar -->
+            <div class="mt-5 pt-4 border-t border-gray-100 flex flex-wrap items-center justify-between gap-3">
+                <span class="text-xs text-gray-600 font-bold">Category Health Metrics:</span>
+                <div class="flex items-center gap-3">
+                    <div class="flex items-center gap-1.5 px-3 py-1 bg-emerald-50 text-emerald-700 font-bold text-xs rounded-full border border-emerald-100">
+                        <span class="w-1.5 h-1.5 bg-emerald-500 rounded-full"></span>
+                        <span>8 Healthy</span>
+                    </div>
+                    <div class="flex items-center gap-1.5 px-3 py-1 bg-amber-50 text-amber-700 font-bold text-xs rounded-full border border-amber-100">
+                        <span class="w-1.5 h-1.5 bg-amber-500 rounded-full"></span>
+                        <span>2 Warning</span>
+                    </div>
+                    <div class="flex items-center gap-1.5 px-3 py-1 bg-rose-50 text-rose-700 font-bold text-xs rounded-full border border-rose-100">
+                        <span class="w-1.5 h-1.5 bg-rose-500 rounded-full"></span>
+                        <span>1 Exceeded</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SECTION 2: BUDGET CATEGORIES -->
+        <div>
+            <div class="flex items-center justify-between mb-4">
+                <h2 class="text-base font-bold text-gray-900">Budget Categories</h2>
+                <button class="text-xs text-indigo-600 font-bold hover:underline" aria-label="View all categories">View All</button>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+
+                <!-- Card 1: Groceries -->
+                <div class="bg-white rounded-xl p-4 border border-gray-200 shadow-sm hover:-translate-y-1 hover:shadow-md transition-all duration-300">
+                    <div class="flex items-center justify-between mb-3">
+                        <div class="flex items-center gap-2.5">
+                            <div class="w-8 h-8 rounded-full bg-emerald-100 flex items-center justify-center text-sm">
+                                🛒
+                            </div>
+                            <span class="text-xs font-bold text-gray-800">Groceries</span>
+                        </div>
+                        <button class="text-gray-400 hover:text-gray-600 transition" aria-label="Category options">
+                            <i class="fas fa-ellipsis-h text-sm"></i>
+                        </button>
+                    </div>
+                    <p class="text-xs font-semibold text-gray-500 mb-2">₹4,000 <span class="text-gray-400">/ ₹10,000</span></p>
+                    <div class="h-1.5 bg-gray-100 rounded-full mb-2.5 overflow-hidden">
+                        <div class="h-full bg-emerald-500 rounded-full" style="width: 40%"></div>
+                    </div>
+                    <div class="flex items-center justify-between text-[10px] font-bold">
+                        <span class="text-emerald-600">40% used</span>
+                        <span class="text-gray-600">Left: ₹6,000</span>
+                    </div>
+                </div>
+
+                <!-- Card 2: Entertainment -->
+                <div class="bg-white rounded-xl p-4 border border-gray-200 shadow-sm hover:-translate-y-1 hover:shadow-md transition-all duration-300">
+                    <div class="flex items-center justify-between mb-3">
+                        <div class="flex items-center gap-2.5">
+                            <div class="w-8 h-8 rounded-full bg-purple-100 flex items-center justify-center text-sm">
+                                🎬
+                            </div>
+                            <span class="text-xs font-bold text-gray-800">Entertainment</span>
+                        </div>
+                        <button class="text-gray-400 hover:text-gray-600 transition" aria-label="Category options">
+                            <i class="fas fa-ellipsis-h text-sm"></i>
+                        </button>
+                    </div>
+                    <p class="text-xs font-semibold text-gray-500 mb-2">₹3,500 <span class="text-gray-400">/ ₹5,000</span></p>
+                    <div class="h-1.5 bg-gray-100 rounded-full mb-2.5 overflow-hidden">
+                        <div class="h-full bg-amber-500 rounded-full" style="width: 70%"></div>
+                    </div>
+                    <div class="flex items-center justify-between text-[10px] font-bold">
+                        <span class="text-amber-600">70% used</span>
+                        <span class="text-gray-600">Left: ₹1,500</span>
+                    </div>
+                </div>
+
+                <!-- Card 3: Travel -->
+                <div class="bg-white rounded-xl p-4 border border-gray-200 shadow-sm hover:-translate-y-1 hover:shadow-md transition-all duration-300">
+                    <div class="flex items-center justify-between mb-3">
+                        <div class="flex items-center gap-2.5">
+                            <div class="w-8 h-8 rounded-full bg-blue-100 flex items-center justify-center text-sm">
+                                ✈️
+                            </div>
+                            <span class="text-xs font-bold text-gray-800">Travel</span>
+                        </div>
+                        <button class="text-gray-400 hover:text-gray-600 transition" aria-label="Category options">
+                            <i class="fas fa-ellipsis-h text-sm"></i>
+                        </button>
+                    </div>
+                    <p class="text-xs font-semibold text-gray-500 mb-2">₹14,500 <span class="text-gray-400">/ ₹15,000</span></p>
+                    <div class="h-1.5 bg-gray-100 rounded-full mb-2.5 overflow-hidden">
+                        <div class="h-full bg-rose-500 rounded-full" style="width: 96%"></div>
+                    </div>
+                    <div class="flex items-center justify-between text-[10px] font-bold">
+                        <span class="text-rose-600">96% used</span>
+                        <span class="text-gray-600">Left: ₹500</span>
+                    </div>
+                </div>
+
+                <!-- Card 4: Utilities -->
+                <div class="bg-white rounded-xl p-4 border border-gray-200 shadow-sm hover:-translate-y-1 hover:shadow-md transition-all duration-300">
+                    <div class="flex items-center justify-between mb-3">
+                        <div class="flex items-center gap-2.5">
+                            <div class="w-8 h-8 rounded-full bg-teal-100 flex items-center justify-center text-sm">
+                                ⚡
+                            </div>
+                            <span class="text-xs font-bold text-gray-800">Utilities</span>
+                        </div>
+                        <button class="text-gray-400 hover:text-gray-600 transition" aria-label="Category options">
+                            <i class="fas fa-ellipsis-h text-sm"></i>
+                        </button>
+                    </div>
+                    <p class="text-xs font-semibold text-gray-500 mb-2">₹2,000 <span class="text-gray-400">/ ₹6,000</span></p>
+                    <div class="h-1.5 bg-gray-100 rounded-full mb-2.5 overflow-hidden">
+                        <div class="h-full bg-emerald-500 rounded-full" style="width: 33%"></div>
+                    </div>
+                    <div class="flex items-center justify-between text-[10px] font-bold">
+                        <span class="text-emerald-600">33% used</span>
+                        <span class="text-gray-600">Left: ₹4,000</span>
+                    </div>
+                </div>
+
+                <!-- Card 5: Dining Out -->
+                <div class="bg-white rounded-xl p-4 border border-gray-200 shadow-sm hover:-translate-y-1 hover:shadow-md transition-all duration-300">
+                    <div class="flex items-center justify-between mb-3">
+                        <div class="flex items-center gap-2.5">
+                            <div class="w-8 h-8 rounded-full bg-orange-100 flex items-center justify-center text-sm">
+                                🍔
+                            </div>
+                            <span class="text-xs font-bold text-gray-800">Dining Out</span>
+                        </div>
+                        <button class="text-gray-400 hover:text-gray-600 transition" aria-label="Category options">
+                            <i class="fas fa-ellipsis-h text-sm"></i>
+                        </button>
+                    </div>
+                    <p class="text-xs font-semibold text-gray-500 mb-2">₹6,000 <span class="text-gray-400">/ ₹8,000</span></p>
+                    <div class="h-1.5 bg-gray-100 rounded-full mb-2.5 overflow-hidden">
+                        <div class="h-full bg-orange-500 rounded-full" style="width: 75%"></div>
+                    </div>
+                    <div class="flex items-center justify-between text-[10px] font-bold">
+                        <span class="text-orange-600">75% used</span>
+                        <span class="text-gray-600">Left: ₹2,000</span>
+                    </div>
+                </div>
+
+                <!-- Card 6: Shopping -->
+                <div class="bg-white rounded-xl p-4 border border-gray-200 shadow-sm hover:-translate-y-1 hover:shadow-md transition-all duration-300">
+                    <div class="flex items-center justify-between mb-3">
+                        <div class="flex items-center gap-2.5">
+                            <div class="w-8 h-8 rounded-full bg-rose-100 flex items-center justify-center text-sm">
+                                🛍️
+                            </div>
+                            <span class="text-xs font-bold text-gray-800">Shopping</span>
+                        </div>
+                        <button class="text-gray-400 hover:text-gray-600 transition" aria-label="Category options">
+                            <i class="fas fa-ellipsis-h text-sm"></i>
+                        </button>
+                    </div>
+                    <p class="text-xs font-semibold text-gray-500 mb-2">₹2,100 <span class="text-gray-400">/ ₹5,000</span></p>
+                    <div class="h-1.5 bg-gray-100 rounded-full mb-2.5 overflow-hidden">
+                        <div class="h-full bg-emerald-500 rounded-full" style="width: 42%"></div>
+                    </div>
+                    <div class="flex items-center justify-between text-[10px] font-bold">
+                        <span class="text-emerald-500">42% used</span>
+                        <span class="text-gray-600">Left: ₹2,900</span>
+                    </div>
+                </div>
+
+                <!-- Card 7: Transportation -->
+                <div class="bg-white rounded-xl p-4 border border-gray-200 shadow-sm hover:-translate-y-1 hover:shadow-md transition-all duration-300">
+                    <div class="flex items-center justify-between mb-3">
+                        <div class="flex items-center gap-2.5">
+                            <div class="w-8 h-8 rounded-full bg-yellow-100 flex items-center justify-center text-sm">
+                                🚕
+                            </div>
+                            <span class="text-xs font-bold text-gray-800">Transportation</span>
+                        </div>
+                        <button class="text-gray-400 hover:text-gray-600 transition" aria-label="Category options">
+                            <i class="fas fa-ellipsis-h text-sm"></i>
+                        </button>
+                    </div>
+                    <p class="text-xs font-semibold text-gray-500 mb-2">₹1,800 <span class="text-gray-400">/ ₹3,000</span></p>
+                    <div class="h-1.5 bg-gray-100 rounded-full mb-2.5 overflow-hidden">
+                        <div class="h-full bg-amber-500 rounded-full" style="width: 60%"></div>
+                    </div>
+                    <div class="flex items-center justify-between text-[10px] font-bold">
+                        <span class="text-amber-500">60% used</span>
+                        <span class="text-gray-600">Left: ₹1,200</span>
+                    </div>
+                </div>
+
+                <!-- Card 8: Health -->
+                <div class="bg-white rounded-xl p-4 border border-gray-200 shadow-sm hover:-translate-y-1 hover:shadow-md transition-all duration-300">
+                    <div class="flex items-center justify-between mb-3">
+                        <div class="flex items-center gap-2.5">
+                            <div class="w-8 h-8 rounded-full bg-red-100 flex items-center justify-center text-sm">
+                                🏥
+                            </div>
+                            <span class="text-xs font-bold text-gray-800">Health</span>
+                        </div>
+                        <button class="text-gray-400 hover:text-gray-600 transition" aria-label="Category options">
+                            <i class="fas fa-ellipsis-h text-sm"></i>
+                        </button>
+                    </div>
+                    <p class="text-xs font-semibold text-gray-500 mb-2">₹1,200 <span class="text-gray-400">/ ₹2,000</span></p>
+                    <div class="h-1.5 bg-gray-100 rounded-full mb-2.5 overflow-hidden">
+                        <div class="h-full bg-amber-500 rounded-full" style="width: 60%"></div>
+                    </div>
+                    <div class="flex items-center justify-between text-[10px] font-bold">
+                        <span class="text-amber-500">60% used</span>
+                        <span class="text-gray-600">Left: ₹800</span>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- SECTION 3: BUDGET ADJUSTMENTS & CALENDAR -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+
+            <!-- Suggestions -->
+             <div class="bg-white rounded-2xl border border-gray-200 shadow-sm p-5 md:p-6 hover:-translate-y-1 hover:shadow-md transition-all duration-300">
+                <div class="flex items-center justify-between mb-4">
+                    <h2 class="text-base font-bold text-gray-900">Suggested Budget Adjustments</h2>
+                    <button class="text-xs text-indigo-600 hover:underline font-bold" aria-label="View all suggestions">View All Suggestions</button>
+                </div>
+                <div class="space-y-3">
+
+                    <!-- Suggestion 1 -->
+                    <div class="bg-gray-50 border border-gray-200 rounded-xl p-4 flex items-center justify-between hover:bg-gray-100/50 transition">
+                        <div>
+                            <p class="text-xs font-bold text-gray-800">Increase Groceries</p>
+                            <p class="text-[10px] text-gray-500 font-medium">Based on your heavy spending pattern.</p>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <span class="text-emerald-600 font-bold text-xs">+ ₹1,000</span>
+                            <button class="px-3 py-1.5 bg-indigo-600 text-white font-bold text-xs rounded hover:bg-indigo-700 transition adjustment-accept-btn" aria-label="Accept grocery increase">
+                                Accept
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Suggestion 2 -->
+                    <div class="bg-gray-50 border border-gray-200 rounded-xl p-4 flex items-center justify-between hover:bg-gray-100/50 transition">
+                        <div>
+                            <p class="text-xs font-bold text-gray-800">Reduce Dining Out</p>
+                            <p class="text-[10px] text-gray-500 font-medium">You can save more here easily.</p>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <span class="text-red-500 font-bold text-xs">- ₹800</span>
+                            <button class="px-3 py-1.5 bg-indigo-600 text-white font-bold text-xs rounded hover:bg-indigo-700 transition adjustment-accept-btn" aria-label="Accept dining out reduction">
+                                Accept
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Suggestion 3 -->
+                    <div class="bg-gray-50 border border-gray-200 rounded-xl p-4 flex items-center justify-between hover:bg-gray-100/50 transition">
+                        <div>
+                            <p class="text-xs font-bold text-gray-800">Increase Emergency Fund</p>
+                            <p class="text-[10px] text-gray-500 font-medium">Build a deeper financial safety net.</p>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <span class="text-emerald-600 font-bold text-xs">+ ₹500</span>
+                            <button class="px-3 py-1.5 bg-indigo-600 text-white font-bold text-xs rounded hover:bg-indigo-700 transition adjustment-accept-btn" aria-label="Accept emergency fund increase">
+                                Accept
+                            </button>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+             <!-- Calendar -->
+            <div class="bg-white rounded-2xl border border-gray-200 shadow-sm p-5 md:p-6 hover:-translate-y-1 hover:shadow-md transition-all duration-300">
+                <div class="flex items-center justify-between mb-4">
+                    <h2 class="text-base font-bold text-gray-900">Budget Calendar</h2>
+                    <button class="text-xs text-indigo-600 hover:underline font-bold" aria-label="View all calendar events">View All</button>
+                </div>
+                <div class="space-y-3">
+
+                    <!-- Event 1 -->
+                    <div class="flex items-center justify-between p-2 border-b border-gray-100 last:border-0 hover:bg-gray-50 transition rounded-lg">
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 bg-emerald-100 text-emerald-700 rounded-lg flex items-center justify-center font-bold text-xs flex-shrink-0">
+                                8 Jul
+                            </div>
+                            <div>
+                                <p class="text-xs font-bold text-gray-800">Salary Expected</p>
+                                <p class="text-[10px] text-gray-500 font-medium">Monthly Paycheck</p>
+                            </div>
+                        </div>
+                        <span class="text-emerald-600 text-xs font-bold">₹60,000</span>
+                    </div>
+
+                    <!-- Event 2 -->
+                    <div class="flex items-center justify-between p-2 border-b border-gray-100 last:border-0 hover:bg-gray-50 transition rounded-lg">
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 bg-red-100 text-red-700 rounded-lg flex items-center justify-center font-bold text-xs flex-shrink-0">
+                                15 Jul
+                            </div>
+                            <div>
+                                <p class="text-xs font-bold text-gray-800">Rent Due</p>
+                                <p class="text-[10px] text-gray-500 font-medium">Landlord Transfer</p>
+                            </div>
+                        </div>
+                        <span class="text-red-500 text-xs font-bold">₹15,000</span>
+                    </div>
+
+                    <!-- Event 3 -->
+                    <div class="flex items-center justify-between p-2 border-b border-gray-100 last:border-0 hover:bg-gray-50 transition rounded-lg">
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 bg-orange-100 text-orange-700 rounded-lg flex items-center justify-center font-bold text-xs flex-shrink-0">
+                                23 Jul
+                            </div>
+                            <div>
+                                <p class="text-xs font-bold text-gray-800">Credit Card Payment</p>
+                                <p class="text-[10px] text-gray-500 font-medium">Auto-Debit</p>
+                            </div>
+                        </div>
+                        <span class="text-red-500 text-xs font-bold">₹8,500</span>
+                    </div>
+
+                    <!-- Event 4 -->
+                    <div class="flex items-center justify-between p-2 border-b border-gray-100 last:border-0 hover:bg-gray-50 transition rounded-lg">
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 bg-gray-100 text-gray-700 rounded-lg flex items-center justify-center font-bold text-xs flex-shrink-0">
+                                31 Jul
+                            </div>
+                            <div>
+                                <p class="text-xs font-bold text-gray-800">Monthly Budget Reset</p>
+                                <p class="text-[10px] text-gray-500 font-medium">Rollover Process</p>
+                            </div>
+                        </div>
+                        <span class="text-gray-500 text-xs font-bold">-</span>
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+
+        <!-- SECTION 4: GOALS, TEMPLATES, RECURRING & RULES -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+
+            <!-- Goals -->
+            <div class="bg-white rounded-2xl border border-gray-200 shadow-sm p-4 flex flex-col justify-between">
+                <div>
+                    <div class="flex items-center justify-between mb-3 border-b border-gray-100 pb-2">
+                        <h3 class="font-bold text-gray-900 text-xs uppercase tracking-wider">Budget Goals</h3>
+                        <button class="text-[10px] text-indigo-600 font-bold hover:underline" aria-label="View all goals">View All</button>
+                    </div>
+                    <div class="space-y-3">
+                        <div>
+                            <div class="flex justify-between items-center text-[10px] font-bold text-gray-700 mb-1">
+                                <span>Emergency Fund</span>
+                                <span>42%</span>
+                            </div>
+                            <div class="h-1 bg-gray-100 rounded-full overflow-hidden">
+                                <div class="h-full bg-indigo-600 rounded-full" style="width: 42%"></div>
+                            </div>
+                            <p class="text-[9px] text-gray-400 mt-1 font-semibold">₹42,000 / ₹1,00,000</p>
+                        </div>
+                        <div>
+                            <div class="flex justify-between items-center text-[10px] font-bold text-gray-700 mb-1">
+                                <span>Vacation</span>
+                                <span>68%</span>
+                            </div>
+                            <div class="h-1 bg-gray-100 rounded-full overflow-hidden">
+                                <div class="h-full bg-teal-500 rounded-full" style="width: 68%"></div>
+                            </div>
+                            <p class="text-[9px] text-gray-400 mt-1 font-semibold">₹68,000 / ₹1,00,000</p>
+                        </div>
+                        <div>
+                            <div class="flex justify-between items-center text-[10px] font-bold text-gray-700 mb-1">
+                                <span>New Car</span>
+                                <span>18%</span>
+                            </div>
+                            <div class="h-1 bg-gray-100 rounded-full overflow-hidden">
+                                <div class="h-full bg-amber-500 rounded-full" style="width: 18%"></div>
+                            </div>
+                            <p class="text-[9px] text-gray-400 mt-1 font-semibold">₹36,000 / ₹2,00,000</p>
+                        </div>
+                    </div>
+                </div>
+                <button class="mt-4 w-full py-1.5 border border-dashed border-gray-300 hover:border-indigo-400 rounded-lg text-[11px] font-bold text-indigo-600 bg-white hover:bg-indigo-50/50 transition" aria-label="Add new goal">
+                    + Add Goal
+                </button>
+            </div>
+
+            <!-- Templates -->
+            <div class="bg-white rounded-2xl border border-gray-200 shadow-sm p-4 flex flex-col justify-between">
+                <div>
+                    <div class="flex items-center justify-between mb-3 border-b border-gray-100 pb-2">
+                        <h3 class="font-bold text-gray-900 text-xs uppercase tracking-wider">Templates</h3>
+                        <button class="text-[10px] text-indigo-600 font-bold hover:underline" aria-label="View all templates">View All</button>
+                    </div>
+                     <div class="space-y-2">
+                        <!-- Temp 1 -->
+                        <div class="flex items-center justify-between p-2 bg-gray-50 border border-gray-200 rounded-lg">
+                            <div class="truncate mr-2">
+                                <p class="text-xs font-bold text-gray-800 truncate">Minimal Budget</p>
+                                <p class="text-[9px] text-gray-400 truncate">Simple and essential</p>
+                            </div>
+                            <button class="px-2.5 py-1 bg-indigo-600 text-white font-bold text-[10px] rounded hover:bg-indigo-700 transition" aria-label="Use minimal budget template">
+                                Use
+                            </button>
+                        </div>
+                        <!-- Temp 2 -->
+                        <div class="flex items-center justify-between p-2 bg-gray-50 border border-gray-200 rounded-lg">
+                            <div class="truncate mr-2">
+                                <p class="text-xs font-bold text-gray-800 truncate">Family Budget</p>
+                                <p class="text-[9px] text-gray-400 truncate">Designed for households</p>
+                            </div>
+                            <button class="px-2.5 py-1 bg-indigo-600 text-white font-bold text-[10px] rounded hover:bg-indigo-700 transition" aria-label="Use family budget template">
+                                Use
+                            </button>
+                        </div>
+                        <!-- Temp 3 -->
+                        <div class="flex items-center justify-between p-2 bg-gray-50 border border-gray-200 rounded-lg">
+                            <div class="truncate mr-2">
+                                <p class="text-xs font-bold text-gray-800 truncate">Student Budget</p>
+                                <p class="text-[9px] text-gray-400 truncate">For learners & budgeters</p>
+                            </div>
+                            <button class="px-2.5 py-1 bg-indigo-600 text-white font-bold text-[10px] rounded hover:bg-indigo-700 transition" aria-label="Use student budget template">
+                                Use
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <button class="mt-4 w-full py-1.5 border border-dashed border-gray-300 hover:border-indigo-400 rounded-lg text-[11px] font-bold text-indigo-600 bg-white hover:bg-indigo-50/50 transition" aria-label="Create new template">
+                    + Create New Template
+                </button>
+            </div>
+
+            <!-- Recurring -->
+            <div class="bg-white rounded-2xl border border-gray-200 shadow-sm p-4 flex flex-col justify-between">
+                <div>
+                    <div class="flex items-center justify-between mb-3 border-b border-gray-100 pb-2">
+                        <h3 class="font-bold text-gray-900 text-xs uppercase tracking-wider">Recurring</h3>
+                        <button class="text-[10px] text-indigo-600 font-bold hover:underline" aria-label="View all recurring budgets">View All</button>
+                    </div>
+                    <div class="space-y-2">
+                        <!-- Recur 1 -->
+                        <div class="flex justify-between items-center text-xs p-2 bg-gray-50 border border-gray-200 rounded-lg">
+                            <div>
+                                <p class="font-bold text-gray-800">Rent</p>
+                                <p class="text-[9px] text-gray-400">Monthly</p>
+                            </div>
+                            <span class="font-bold text-red-500">₹15,000</span>
+                        </div>
+                        <!-- Recur 2 -->
+                        <div class="flex justify-between items-center text-xs p-2 bg-gray-50 border border-gray-200 rounded-lg">
+                            <div>
+                                <p class="font-bold text-gray-800">Fuel</p>
+                                <p class="text-[9px] text-gray-400">Weekly</p>
+                            </div>
+                            <span class="font-bold text-red-500">₹1,000</span>
+                        </div>
+                        <!-- Recur 3 -->
+                        <div class="flex justify-between items-center text-xs p-2 bg-gray-50 border border-gray-200 rounded-lg">
+                            <div>
+                                <p class="font-bold text-gray-800">Groceries</p>
+                                <p class="text-[9px] text-gray-400">Monthly</p>
+                            </div>
+                            <span class="font-bold text-red-500">₹4,000</span>
+                        </div>
+                        <!-- Recur 4 -->
+                        <div class="flex justify-between items-center text-xs p-2 bg-gray-50 border border-gray-200 rounded-lg">
+                            <div>
+                                <p class="font-bold text-gray-800">Dining Out</p>
+                                <p class="text-[9px] text-gray-400">Weekly</p>
+                            </div>
+                            <span class="font-bold text-red-500">₹1,500</span>
+                        </div>
+                    </div>
+                </div>
+                <button class="mt-4 w-full py-1.5 border border-dashed border-gray-300 hover:border-indigo-400 rounded-lg text-[11px] font-bold text-indigo-600 bg-white hover:bg-indigo-50/50 transition" aria-label="Add recurring budget">
+                    + Add Recurring Budget
+                </button>
+            </div>
+
+            <!-- Rules -->
+            <div class="bg-white rounded-2xl border border-gray-200 shadow-sm p-4 flex flex-col justify-between">
+                <div>
+                    <div class="flex items-center justify-between mb-3 border-b border-gray-100 pb-2">
+                        <h3 class="font-bold text-gray-900 text-xs uppercase tracking-wider">Rules</h3>
+                        <button class="text-[10px] text-indigo-600 font-bold hover:underline" aria-label="Manage rules">Manage</button>
+                    </div>
+                    <div class="space-y-3">
+
+                        <!-- Rule 1 -->
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs font-semibold text-gray-700">Notify at 70%</span>
+                            <label class="relative inline-flex items-center cursor-pointer">
+                                <input type="checkbox" class="sr-only peer" checked aria-label="Toggle notify at 70%">
+                                <div class="w-8 h-4 bg-gray-200 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-0.5 after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-3 after:w-3.5 after:transition-all peer-checked:bg-emerald-500"></div>
+                            </label>
+                        </div>
+
+                        <!-- Rule 2 -->
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs font-semibold text-gray-700">Notify at 90%</span>
+                            <label class="relative inline-flex items-center cursor-pointer">
+                                <input type="checkbox" class="sr-only peer" checked aria-label="Toggle notify at 90%">
+                                <div class="w-8 h-4 bg-gray-200 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-0.5 after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-3 after:w-3.5 after:transition-all peer-checked:bg-emerald-500"></div>
+                            </label>
+                        </div>
+
+                        <!-- Rule 3 -->
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs font-semibold text-gray-700">Lock after budget limit</span>
+                            <label class="relative inline-flex items-center cursor-pointer">
+                                <input type="checkbox" class="sr-only peer" aria-label="Toggle lock after limit">
+                                <div class="w-8 h-4 bg-gray-200 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-0.5 after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-3 after:w-3.5 after:transition-all peer-checked:bg-emerald-500"></div>
+                            </label>
+                        </div>
+
+                        <!-- Rule 4 -->
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs font-semibold text-gray-700">Carry forward balance</span>
+                            <label class="relative inline-flex items-center cursor-pointer">
+                                <input type="checkbox" class="sr-only peer" aria-label="Toggle carry forward balance">
+                                <div class="w-8 h-4 bg-gray-200 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-0.5 after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-3 after:w-3.5 after:transition-all peer-checked:bg-emerald-500"></div>
+                            </label>
+                        </div>
+
+                        <!-- Rule 5 -->
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs font-semibold text-gray-700">Auto transfer leftover</span>
+                            <label class="relative inline-flex items-center cursor-pointer">
+                                <input type="checkbox" class="sr-only peer" checked aria-label="Toggle auto transfer leftover">
+                                <div class="w-8 h-4 bg-gray-200 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-0.5 after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-3 after:w-3.5 after:transition-all peer-checked:bg-emerald-500"></div>
+                            </label>
+                        </div>
+
+                    </div>
+                </div>
+                <div class="h-6 sm:h-8"></div>
+            </div>
+
+        </div>
+
+        <!-- SECTION 5: NOTES & REMINDERS -->
+        <div class="bg-white rounded-2xl border border-gray-200 shadow-sm p-5 md:p-6 hover:-translate-y-1 hover:shadow-md transition-all duration-300">
+            <!-- Notes & Reminders Manage buttons -->
+            <div class="flex items-center justify-between mb-4">
+                <h2 class="text-base font-bold text-gray-900">Notes & Reminders</h2>
+                <button class="text-xs text-indigo-600 hover:underline font-bold" aria-label="Manage all notes">Manage All</button>
+            </div>
+
+            <div id="notes-container" class="grid grid-cols-1 md:grid-cols-3 gap-4">
+
+                <!-- Note 1 -->
+                <div class="bg-gray-50 border border-gray-200 p-4 rounded-xl flex items-start gap-3 hover:bg-gray-100/50 transition">
+                    <div class="w-8 h-8 rounded-lg bg-orange-100 flex items-center justify-center text-orange-600 flex-shrink-0 text-sm">
+                        💡
+                    </div>
+                    <div>
+                        <p class="text-xs text-gray-800 leading-relaxed font-semibold">Groceries budget is usually higher during weekends. Plan accordingly.</p>
+                        <span class="text-[9px] text-gray-400 font-bold block mt-2 uppercase tracking-wide">Today</span>
+                    </div>
+                </div>
+
+                <!-- Note 2 -->
+                <div class="bg-gray-50 border border-gray-200 p-4 rounded-xl flex items-start gap-3 hover:bg-gray-100/50 transition">
+                    <div class="w-8 h-8 rounded-lg bg-orange-100 flex items-center justify-center text-orange-600 flex-shrink-0 text-sm">
+                        💡
+                    </div>
+                    <div>
+                        <p class="text-xs text-gray-800 leading-relaxed font-semibold">Festival season coming up. Consider increasing Shopping budget next month.</p>
+                        <span class="text-[9px] text-gray-400 font-bold block mt-2 uppercase tracking-wide">2 Days Ago</span>
+                    </div>
+                </div>
+
+                <!-- Note 3 -->
+                <div class="bg-gray-50 border border-gray-200 p-4 rounded-xl flex items-start gap-3 hover:bg-gray-100/50 transition">
+                    <div class="w-8 h-8 rounded-lg bg-orange-100 flex items-center justify-center text-orange-600 flex-shrink-0 text-sm">
+                        💡
+                    </div>
+                    <div>
+                        <p class="text-xs text-gray-800 leading-relaxed font-semibold">Don't forget to review subscriptions and reduce unnecessary expenses.</p>
+                        <span class="text-[9px] text-gray-400 font-bold block mt-2 uppercase tracking-wide">5 Days Ago</span>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Add Note Button -->
+            <button id="add-note-btn" class="mt-4 w-full py-3 bg-white border border-dashed border-gray-300 hover:border-indigo-400 rounded-xl text-xs font-bold text-gray-600 hover:text-indigo-600 hover:bg-indigo-50/20 active:scale-[0.98] transition flex items-center justify-center gap-1.5" aria-label="Add new note">
+                <i class="fas fa-plus text-xs"></i>
+                <span>Add Note</span>
+            </button>
+        </div>
+
+    </div>
+</div>
