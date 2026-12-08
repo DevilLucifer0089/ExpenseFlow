@@ -43,19 +43,11 @@
         </div>
 
         <!-- Instructions -->
-        <div class="bg-gray-50 rounded-xl p-4 mb-6">
+        <div class="bg-amber-50 border border-amber-200 rounded-xl p-4 mb-6">
             <div class="space-y-3">
                 <div class="flex items-center gap-3">
-                    <div class="w-6 h-6 bg-indigo-600 text-white rounded-full flex items-center justify-center text-[10px] font-bold flex-shrink-0">1</div>
-                    <p class="text-[12px] text-gray-600">Enter your account email below.</p>
-                </div>
-                <div class="flex items-center gap-3">
-                    <div class="w-6 h-6 bg-indigo-600 text-white rounded-full flex items-center justify-center text-[10px] font-bold flex-shrink-0">2</div>
-                    <p class="text-[12px] text-gray-600">Check your inbox for a secure reset link.</p>
-                </div>
-                <div class="flex items-center gap-3">
-                    <div class="w-6 h-6 bg-indigo-600 text-white rounded-full flex items-center justify-center text-[10px] font-bold flex-shrink-0">3</div>
-                    <p class="text-[12px] text-gray-600">Create a new strong password.</p>
+                    <i class="fas fa-circle-info text-amber-600"></i>
+                    <p class="text-[12px] text-amber-900">Password reset requires an online account service. Reset emails are not connected.</p>
                 </div>
             </div>
         </div>
@@ -82,8 +74,9 @@
 
             <button type="submit" id="submitBtn" class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-3 rounded-lg shadow-md hover:shadow-lg transition-all disabled:opacity-70 disabled:cursor-not-allowed flex items-center justify-center gap-2">
                 <i class="fas fa-envelope" id="btnIcon"></i>
-                <span id="btnText">Send Reset Link</span>
+                <span id="btnText">Check Reset Availability</span>
             </button>
+            <p id="reset-status" class="text-sm text-amber-800" role="status" aria-live="polite"></p>
         </form>
 
         <!-- Footer Links -->
@@ -97,7 +90,7 @@
             <div class="flex flex-col space-y-3 mt-4 text-center">
                 <a href="login.html" class="text-sm font-semibold text-gray-600 hover:text-gray-900 transition-colors">Back to Login</a>
                 <div class="text-xs text-gray-500 mt-2">
-                    Need help? <a href="Pages/support.html" class="font-bold text-teal-600 hover:text-teal-500 transition-colors">Contact Support</a>
+                    Need help? <a href="Index.html#support" class="font-bold text-teal-600 hover:text-teal-500 transition-colors">Contact Support</a>
                 </div>
                 <div class="text-xs text-gray-500">
                     Don't have an account? <a href="signup.html" class="font-bold text-teal-600 hover:text-teal-500 transition-colors">Sign up here</a>
@@ -227,7 +220,9 @@
             // 4. Form Submission & Mock API
             form.addEventListener('submit', (e) => {
                 e.preventDefault(); // Prevent default behavior
-                window.location.href = 'DashBoard.html';
+                if (!validateEmail()) return;
+                const status = document.getElementById('reset-status');
+                status.textContent = 'No reset email was sent: password reset is not available in this browser.';
             });
         });
     </script>

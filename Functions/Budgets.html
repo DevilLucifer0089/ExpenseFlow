@@ -8,12 +8,12 @@
         </div>
         <div class="flex items-center gap-3">
             <!-- Date Selector button -->
-            <button class="inline-flex items-center gap-2 px-3 py-2 border border-gray-300 rounded-lg hover:bg-gray-50 transition bg-white text-gray-700 font-semibold text-xs md:text-sm shadow-sm" aria-label="Select date range">
+            <button id="budget-date-range" type="button" class="inline-flex items-center gap-2 px-3 py-2 border border-gray-300 rounded-lg hover:bg-gray-50 transition bg-white text-gray-700 font-semibold text-xs md:text-sm shadow-sm" aria-label="Select date range">
                 <i class="fas fa-calendar text-gray-400"></i>
-                <span>July 2025</span>
+                <span id="budget-date-label">This Month</span>
                 <i class="fas fa-chevron-down text-[10px]"></i>
             </button>
-            <button id="create-new-budget" class="inline-flex items-center gap-2 px-4 py-2 bg-indigo-600 text-white font-bold rounded-lg hover:bg-indigo-700 transition shadow-md shadow-indigo-200 text-xs md:text-sm" aria-label="Create new budget">
+            <button id="create-new-budget" type="button" class="inline-flex items-center gap-2 px-4 py-2 bg-indigo-600 text-white font-bold rounded-lg hover:bg-indigo-700 transition shadow-md shadow-indigo-200 text-xs md:text-sm" aria-label="Create new budget">
                 <i class="fas fa-plus"></i>
                 <span>Create Budget</span>
             </button>
@@ -36,7 +36,7 @@
 
         <!-- SECTION 1: BUDGET OVERVIEW -->
         <div class="bg-white rounded-2xl border border-gray-200 shadow-sm p-5 md:p-6 hover:-translate-y-1 hover:shadow-md transition-all duration-300">
-            <h2 class="text-base font-bold text-gray-900 mb-4">July Budget Overview</h2>
+            <h2 id="budget-overview-title" class="text-base font-bold text-gray-900 mb-4">Monthly Budget Overview</h2>
 
             <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
                 <!-- Circular Indicator and Progress Message -->
@@ -61,15 +61,15 @@
                 <div class="grid grid-cols-3 gap-3">
                     <div class="bg-gray-50 rounded-xl p-3 text-center border border-gray-200">
                         <p class="text-[9px] text-gray-500 font-bold uppercase tracking-wider mb-1">Total Budget</p>
-                        <p class="text-lg font-bold text-gray-900">₹48,000</p>
+                        <p id="budget-total-value" class="text-lg font-bold text-gray-900">₹48,000</p>
                     </div>
                     <div class="bg-gray-50 rounded-xl p-3 text-center border border-gray-200">
                         <p class="text-[9px] text-gray-500 font-bold uppercase tracking-wider mb-1">Used</p>
-                        <p class="text-lg font-bold text-gray-950">₹31,450</p>
+                        <p id="budget-used-value" class="text-lg font-bold text-gray-950">₹31,450</p>
                     </div>
                     <div class="bg-emerald-50 rounded-xl p-3 text-center border border-emerald-200">
                         <p class="text-[9px] text-emerald-700 font-bold uppercase tracking-wider mb-1">Remaining</p>
-                        <p class="text-lg font-bold text-emerald-600">₹16,550</p>
+                        <p id="budget-remaining-value" class="text-lg font-bold text-emerald-600">₹16,550</p>
                     </div>
                 </div>
             </div>
@@ -101,7 +101,7 @@
                 <button class="text-xs text-indigo-600 font-bold hover:underline" aria-label="View all categories">View All</button>
             </div>
 
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            <div id="budget-category-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
 
                 <!-- Card 1: Groceries -->
                 <div class="bg-white rounded-xl p-4 border border-gray-200 shadow-sm hover:-translate-y-1 hover:shadow-md transition-all duration-300">
@@ -350,66 +350,9 @@
             <div class="bg-white rounded-2xl border border-gray-200 shadow-sm p-5 md:p-6 hover:-translate-y-1 hover:shadow-md transition-all duration-300">
                 <div class="flex items-center justify-between mb-4">
                     <h2 class="text-base font-bold text-gray-900">Budget Calendar</h2>
-                    <button class="text-xs text-indigo-600 hover:underline font-bold" aria-label="View all calendar events">View All</button>
+                    <button class="text-xs text-indigo-600 hover:underline font-bold" aria-label="Add calendar event">Add event</button>
                 </div>
                 <div class="space-y-3">
-
-                    <!-- Event 1 -->
-                    <div class="flex items-center justify-between p-2 border-b border-gray-100 last:border-0 hover:bg-gray-50 transition rounded-lg">
-                        <div class="flex items-center gap-3">
-                            <div class="w-10 h-10 bg-emerald-100 text-emerald-700 rounded-lg flex items-center justify-center font-bold text-xs flex-shrink-0">
-                                8 Jul
-                            </div>
-                            <div>
-                                <p class="text-xs font-bold text-gray-800">Salary Expected</p>
-                                <p class="text-[10px] text-gray-500 font-medium">Monthly Paycheck</p>
-                            </div>
-                        </div>
-                        <span class="text-emerald-600 text-xs font-bold">₹60,000</span>
-                    </div>
-
-                    <!-- Event 2 -->
-                    <div class="flex items-center justify-between p-2 border-b border-gray-100 last:border-0 hover:bg-gray-50 transition rounded-lg">
-                        <div class="flex items-center gap-3">
-                            <div class="w-10 h-10 bg-red-100 text-red-700 rounded-lg flex items-center justify-center font-bold text-xs flex-shrink-0">
-                                15 Jul
-                            </div>
-                            <div>
-                                <p class="text-xs font-bold text-gray-800">Rent Due</p>
-                                <p class="text-[10px] text-gray-500 font-medium">Landlord Transfer</p>
-                            </div>
-                        </div>
-                        <span class="text-red-500 text-xs font-bold">₹15,000</span>
-                    </div>
-
-                    <!-- Event 3 -->
-                    <div class="flex items-center justify-between p-2 border-b border-gray-100 last:border-0 hover:bg-gray-50 transition rounded-lg">
-                        <div class="flex items-center gap-3">
-                            <div class="w-10 h-10 bg-orange-100 text-orange-700 rounded-lg flex items-center justify-center font-bold text-xs flex-shrink-0">
-                                23 Jul
-                            </div>
-                            <div>
-                                <p class="text-xs font-bold text-gray-800">Credit Card Payment</p>
-                                <p class="text-[10px] text-gray-500 font-medium">Auto-Debit</p>
-                            </div>
-                        </div>
-                        <span class="text-red-500 text-xs font-bold">₹8,500</span>
-                    </div>
-
-                    <!-- Event 4 -->
-                    <div class="flex items-center justify-between p-2 border-b border-gray-100 last:border-0 hover:bg-gray-50 transition rounded-lg">
-                        <div class="flex items-center gap-3">
-                            <div class="w-10 h-10 bg-gray-100 text-gray-700 rounded-lg flex items-center justify-center font-bold text-xs flex-shrink-0">
-                                31 Jul
-                            </div>
-                            <div>
-                                <p class="text-xs font-bold text-gray-800">Monthly Budget Reset</p>
-                                <p class="text-[10px] text-gray-500 font-medium">Rollover Process</p>
-                            </div>
-                        </div>
-                        <span class="text-gray-500 text-xs font-bold">-</span>
-                    </div>
-
                 </div>
             </div>
 

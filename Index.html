@@ -131,16 +131,6 @@
                 padding-right: 1rem;
             }
 
-            .flex.gap-6 {
-                flex-direction: column;
-            }
-
-            .flex button,
-            .flex a.inline-flex {
-                width: 100%;
-                justify-content: center;
-            }
-
             button,
             a,
             input,
@@ -282,26 +272,12 @@
                             Free to get started
                         </div>
                         <h1 class="text-4xl md:text-5xl lg:text-6xl font-extrabold text-gray-900 mb-6 leading-[1.2] tracking-tight">Master Your <span class="bg-gradient-to-r from-indigo-600 to-purple-600 bg-clip-text text-transparent">Money</span>, One Transaction at a Time.</h1>
-                        <p class="text-base text-gray-500 mb-6 leading-relaxed max-w-xl mx-auto">Effortlessly track expenses, set smart budgets, and visualize your financial health in real-time.</p>
+                        <p class="text-base text-gray-500 mb-6 leading-relaxed max-w-xl mx-auto">A local-first finance app for recording transactions, reviewing budgets, and exploring insights in this browser.</p>
                         <div class="flex flex-wrap justify-center items-center gap-6 mb-10">
                             <a href="login.html" class="inline-flex items-center gap-2 px-10 py-4 bg-gradient-to-r from-indigo-600 to-indigo-700 text-white font-semibold rounded-full hover:from-indigo-700 hover:to-indigo-800 transition text-lg text-decoration-none shadow-lg shadow-indigo-200 hover:shadow-xl hover:shadow-indigo-300 hover:-translate-y-1 transform duration-300"><i class="fas fa-rocket text-sm"></i> Start Tracking Free</a>
                             <a href="#features" class="inline-flex items-center gap-2 px-8 py-4 border-2 border-teal-400 text-teal-600 font-semibold rounded-full hover:bg-teal-50 hover:border-teal-500 transition text-decoration-none"><i class="fas fa-play-circle"></i> Learn More</a>
                         </div>
-                        <!-- Stats row -->
-                        <div class="flex flex-wrap justify-center gap-6 md:gap-8 pt-6 border-t border-gray-200">
-                            <div>
-                                <div class="text-2xl font-extrabold text-gray-900">25K+</div>
-                                <div class="text-xs text-gray-500 font-medium uppercase tracking-wider mt-1">Active Users</div>
-                            </div>
-                            <div>
-                                <div class="text-2xl font-extrabold text-gray-900">$4.2M</div>
-                                <div class="text-xs text-gray-500 font-medium uppercase tracking-wider mt-1">Tracked</div>
-                            </div>
-                            <div>
-                                <div class="text-2xl font-extrabold text-gray-900">4.9 <i class="fas fa-star text-amber-400 text-sm"></i></div>
-                                <div class="text-xs text-gray-500 font-medium uppercase tracking-wider mt-1">User Rating</div>
-                            </div>
-                        </div>
+                        <p class="inline-flex items-center gap-2 mt-5 px-4 py-2 rounded-full bg-amber-50 text-amber-800 text-xs font-semibold"><i class="fas fa-laptop"></i> Data stays in this browser</p>
                     </div>
                 </div>
             </div>
@@ -311,10 +287,10 @@
         <section class="py-6 bg-white border-y border-gray-100">
             <div class="container mx-auto px-4 md:px-6 lg:px-8">
                 <div class="flex flex-wrap justify-center items-center gap-8 md:gap-14 text-gray-400 text-sm font-medium">
-                    <div class="flex items-center gap-2"><i class="fas fa-shield-halved text-indigo-300 text-lg"></i> Bank-Level Security</div>
-                    <div class="flex items-center gap-2"><i class="fas fa-cloud text-indigo-300 text-lg"></i> Cloud Synced</div>
-                    <div class="flex items-center gap-2"><i class="fas fa-mobile-screen-button text-indigo-300 text-lg"></i> All Devices</div>
-                    <div class="flex items-center gap-2"><i class="fas fa-bolt text-indigo-300 text-lg"></i> Real-Time</div>
+                    <div class="flex items-center gap-2"><i class="fas fa-laptop text-indigo-300 text-lg"></i> Local Browser Storage</div>
+                    <div class="flex items-center gap-2"><i class="fas fa-database text-indigo-300 text-lg"></i> On-device Storage</div>
+                    <div class="flex items-center gap-2"><i class="fas fa-mobile-screen-button text-indigo-300 text-lg"></i> Responsive Screens</div>
+                    <div class="flex items-center gap-2"><i class="fas fa-download text-indigo-300 text-lg"></i> CSV Backup</div>
                 </div>
             </div>
         </section>
@@ -345,7 +321,7 @@
                                 <i class="fas fa-bullseye text-teal-600 text-lg"></i>
                             </div>
                             <h3 class="text-base font-bold mb-1 text-gray-900">Smart Budgeting</h3>
-                            <p class="text-gray-500 text-[11px] leading-relaxed">Set monthly limits and get alerts when nearing them.</p>
+                            <p class="text-gray-500 text-[11px] leading-relaxed">Set monthly category limits and receive in-app alerts in this browser.</p>
                         </div>
                     </div>
                     <div class="col-md-6 col-lg-3 mb-4">
@@ -365,7 +341,7 @@
                                 <i class="fas fa-download text-rose-600 text-lg"></i>
                             </div>
                             <h3 class="text-base font-bold mb-1 text-gray-900">Data Freedom</h3>
-                            <p class="text-gray-500 text-[11px] leading-relaxed">Export your data to CSV or PDF anytime you want.</p>
+                            <p class="text-gray-500 text-[11px] leading-relaxed">Download locally saved transaction data as CSV.</p>
                         </div>
                     </div>
                 </div>
@@ -383,10 +359,10 @@
                         <h2 class="text-2xl md:text-3xl font-extrabold text-white mb-4 leading-tight">Your Financial Story, Beautifully Visualized</h2>
                         <p class="text-gray-400 mb-6 leading-relaxed text-sm">See exactly where every dollar goes with stunning dashboards designed for clarity and insight.</p>
                         <ul class="space-y-3">
-                            <li class="flex items-center gap-3 text-gray-300 text-sm"><span class="w-6 h-6 bg-teal-500/20 rounded-full flex items-center justify-center flex-shrink-0"><i class="fas fa-check text-teal-400 text-[10px]"></i></span> Real-time spending breakdown by category</li>
+                            <li class="flex items-center gap-3 text-gray-300 text-sm"><span class="w-6 h-6 bg-teal-500/20 rounded-full flex items-center justify-center flex-shrink-0"><i class="fas fa-check text-teal-400 text-[10px]"></i></span> Local spending breakdown by category</li>
                             <li class="flex items-center gap-3 text-gray-300 text-sm"><span class="w-6 h-6 bg-teal-500/20 rounded-full flex items-center justify-center flex-shrink-0"><i class="fas fa-check text-teal-400 text-[10px]"></i></span> Month-over-month trend comparison</li>
                             <li class="flex items-center gap-3 text-gray-300 text-sm"><span class="w-6 h-6 bg-teal-500/20 rounded-full flex items-center justify-center flex-shrink-0"><i class="fas fa-check text-teal-400 text-[10px]"></i></span> Customizable budget goal tracking</li>
-                            <li class="flex items-center gap-3 text-gray-300 text-sm"><span class="w-6 h-6 bg-teal-500/20 rounded-full flex items-center justify-center flex-shrink-0"><i class="fas fa-check text-teal-400 text-[10px]"></i></span> Smart notifications &amp; alerts</li>
+                            <li class="flex items-center gap-3 text-gray-300 text-sm"><span class="w-6 h-6 bg-teal-500/20 rounded-full flex items-center justify-center flex-shrink-0"><i class="fas fa-check text-teal-400 text-[10px]"></i></span> In-app notifications stored in this browser</li>
                         </ul>
                     </div>
                     <div class="col-lg-6 flex justify-center">
@@ -409,8 +385,8 @@
                     <div class="flex-1 text-center bg-gray-50 rounded-lg p-4 border border-gray-100 hover:shadow-md hover:-translate-y-1 transition-all duration-300 group">
                         <div class="w-10 h-10 mx-auto mb-3 rounded-full bg-white border-[2px] border-indigo-200 flex items-center justify-center text-sm font-extrabold text-indigo-500 shadow-sm group-hover:bg-gradient-to-br group-hover:from-indigo-500 group-hover:to-indigo-700 group-hover:text-white group-hover:border-indigo-500 transition-all duration-300">1</div>
                         <i class="fas fa-lock text-indigo-500 text-xl mb-2"></i>
-                        <h3 class="text-sm font-bold mb-1 text-gray-900">Sign Up Securely</h3>
-                        <p class="text-gray-500 text-[11px] leading-relaxed">Create your account with top-notch security. No credit card required.</p>
+                        <h3 class="text-sm font-bold mb-1 text-gray-900">Create a Local Profile</h3>
+                        <p class="text-gray-500 text-[11px] leading-relaxed">Save a profile in this browser. No online account is created.</p>
                     </div>
                     <!-- Arrow -->
                     <div class="hidden md:flex items-center">
@@ -421,7 +397,7 @@
                         <div class="w-10 h-10 mx-auto mb-3 rounded-full bg-white border-[2px] border-indigo-200 flex items-center justify-center text-sm font-extrabold text-indigo-500 shadow-sm group-hover:bg-gradient-to-br group-hover:from-indigo-500 group-hover:to-indigo-700 group-hover:text-white group-hover:border-indigo-500 transition-all duration-300">2</div>
                         <i class="fas fa-plus text-indigo-500 text-xl mb-2"></i>
                         <h3 class="text-sm font-bold mb-1 text-gray-900">Log Expenses</h3>
-                        <p class="text-gray-500 text-[11px] leading-relaxed">Add transactions quickly and easily. Import from bank statements too.</p>
+                        <p class="text-gray-500 text-[11px] leading-relaxed">Add and manage transactions saved in this browser. Bank statement import is not available.</p>
                     </div>
                     <!-- Arrow -->
                     <div class="hidden md:flex items-center">
@@ -451,8 +427,8 @@
                         <p class="text-gray-500 mb-4 leading-relaxed text-xs">Access your dashboard from any device. Log expenses the moment they happen.</p>
                         <ul class="space-y-2">
                             <li class="flex items-center gap-2 text-gray-700 text-xs"><span class="w-5 h-5 bg-indigo-100 rounded-full flex items-center justify-center flex-shrink-0"><i class="fas fa-check text-indigo-500 text-[8px]"></i></span> Works on phone, tablet &amp; desktop</li>
-                            <li class="flex items-center gap-2 text-gray-700 text-xs"><span class="w-5 h-5 bg-indigo-100 rounded-full flex items-center justify-center flex-shrink-0"><i class="fas fa-check text-indigo-500 text-[8px]"></i></span> Instant cloud sync across devices</li>
-                            <li class="flex items-center gap-2 text-gray-700 text-xs"><span class="w-5 h-5 bg-indigo-100 rounded-full flex items-center justify-center flex-shrink-0"><i class="fas fa-check text-indigo-500 text-[8px]"></i></span> Quick-add for fast expense entry</li>
+                            <li class="flex items-center gap-2 text-gray-700 text-xs"><span class="w-5 h-5 bg-indigo-100 rounded-full flex items-center justify-center flex-shrink-0"><i class="fas fa-info text-indigo-500 text-[8px]"></i></span> Data is stored only in this browser</li>
+                            <li class="flex items-center gap-2 text-gray-700 text-xs"><span class="w-5 h-5 bg-indigo-100 rounded-full flex items-center justify-center flex-shrink-0"><i class="fas fa-check text-indigo-500 text-[8px]"></i></span> Quick-add for fast local expense entry</li>
                         </ul>
                     </div>
                 </div>
@@ -544,6 +520,7 @@
             if (!mobileMenuBtn || !mobileMenuCloseBtn || !mobileMenuOverlay || !mobileMenuPanel) return;
 
             let isMenuOpen = false;
+            const originalBodyOverflow = document.body.style.overflow;
 
             function openMobileMenu() {
                 if (isMenuOpen) return;
@@ -553,6 +530,7 @@
                 mobileMenuBtn.setAttribute('aria-expanded', 'true');
                 mobileMenuPanel.removeAttribute('aria-hidden');
                 mobileMenuPanel.setAttribute('aria-modal', 'true');
+                mobileMenuOverlay.setAttribute('aria-hidden', 'false');
 
                 // Prevent body scroll
                 document.body.style.overflow = 'hidden';
@@ -575,8 +553,11 @@
                 });
 
                 // CTA fades in last
-                mobileMenuCta.style.transitionDelay = `${mobileNavLinks.length * 40}ms`;
-                mobileMenuCta.classList.add('active');
+                if (mobileMenuCta) {
+                    mobileMenuCta.style.transitionDelay = `${mobileNavLinks.length * 40}ms`;
+                    mobileMenuCta.classList.add('active');
+                }
+                mobileMenuCloseBtn.focus();
             }
 
             function closeMobileMenu() {
@@ -586,13 +567,16 @@
                 // Adjust aria attributes
                 mobileMenuBtn.setAttribute('aria-expanded', 'false');
                 mobileMenuPanel.setAttribute('aria-hidden', 'true');
+                mobileMenuOverlay.setAttribute('aria-hidden', 'true');
 
                 // Restore body scroll
-                document.body.style.overflow = '';
+                document.body.style.overflow = originalBodyOverflow;
 
                 // Reverse stagger sequence
-                mobileMenuCta.style.transitionDelay = '0ms';
-                mobileMenuCta.classList.remove('active');
+                if (mobileMenuCta) {
+                    mobileMenuCta.style.transitionDelay = '0ms';
+                    mobileMenuCta.classList.remove('active');
+                }
 
                 mobileNavLinks.forEach((link, idx) => {
                     const revIndex = mobileNavLinks.length - 1 - idx;
@@ -609,6 +593,7 @@
                     if (!isMenuOpen) {
                         mobileMenuOverlay.classList.add('hidden');
                         mobileMenuPanel.classList.add('hidden');
+                        mobileMenuBtn.focus();
                     }
                 }, 300); // matching 300ms transition
             }
@@ -625,15 +610,28 @@
                 }
             });
 
-            // Close on nav link click
+            // Close on nav link clickō
             mobileNavLinks.forEach(link => {
                 link.addEventListener('click', closeMobileMenu);
             });
 
             // Close on ESC keypress
             window.addEventListener('keydown', (e) => {
-                if (e.key === 'Escape' || e.key === 'Esc') {
+                if ((e.key === 'Escape' || e.key === 'Esc') && isMenuOpen) {
                     closeMobileMenu();
+                    return;
+                }
+                if (e.key === 'Tab' && isMenuOpen) {
+                    const focusable = mobileMenuPanel.querySelectorAll('a[href], button:not([disabled])');
+                    const first = focusable[0];
+                    const last = focusable[focusable.length - 1];
+                    if (e.shiftKey && document.activeElement === first) {
+                        e.preventDefault();
+                        last.focus();
+                    } else if (!e.shiftKey && document.activeElement === last) {
+                        e.preventDefault();
+                        first.focus();
+                    }
                 }
             });
         });

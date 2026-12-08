@@ -110,7 +110,7 @@
                         <i class="fas fa-rocket text-indigo-600 text-xl"></i>
                     </div>
                     <h1 class="text-2xl font-extrabold text-gray-900 mb-2">Join ExpenseFlow</h1>
-                    <p class="text-sm text-gray-500">Start your journey to financial freedom today.</p>
+                    <p class="text-sm text-gray-500">Create a profile stored in this browser. This does not create an online account.</p>
                 </div>
 
                 <form class="space-y-4">
@@ -123,7 +123,7 @@
                                 <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
                                     <i class="fas fa-id-card text-gray-400 text-sm"></i>
                                 </div>
-                                <input id="signup-fullname" type="text" class="form-input block w-full pl-10 pr-3 py-2.5 rounded-xl text-sm text-gray-900 placeholder-gray-400" placeholder="Jane Doe" required>
+                                <input id="signup-fullname" name="name" type="text" autocomplete="name" class="form-input block w-full pl-10 pr-3 py-2.5 rounded-xl text-sm text-gray-900 placeholder-gray-400" placeholder="Jane Doe" required>
                             </div>
                         </div>
                         <!-- Username -->
@@ -133,7 +133,7 @@
                                 <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
                                     <i class="fas fa-user text-gray-400 text-sm"></i>
                                 </div>
-                                <input id="signup-username" type="text" class="form-input block w-full pl-10 pr-3 py-2.5 rounded-xl text-sm text-gray-900 placeholder-gray-400" placeholder="janedoe99" required>
+                                <input id="signup-username" name="username" type="text" autocomplete="username" class="form-input block w-full pl-10 pr-3 py-2.5 rounded-xl text-sm text-gray-900 placeholder-gray-400" placeholder="janedoe99" required>
                             </div>
                         </div>
                     </div>
@@ -145,7 +145,7 @@
                             <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
                                 <i class="fas fa-envelope text-gray-400 text-sm"></i>
                             </div>
-                            <input id="signup-email" type="email" class="form-input block w-full pl-10 pr-3 py-2.5 rounded-xl text-sm text-gray-900 placeholder-gray-400" placeholder="jane@example.com" required>
+                            <input id="signup-email" name="email" type="email" autocomplete="email" class="form-input block w-full pl-10 pr-3 py-2.5 rounded-xl text-sm text-gray-900 placeholder-gray-400" placeholder="jane@example.com" required>
                         </div>
                     </div>
 
@@ -157,7 +157,7 @@
                                 <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
                                     <i class="fas fa-lock text-gray-400 text-sm"></i>
                                 </div>
-                                <input id="signup-password" type="password" class="form-input block w-full pl-10 pr-3 py-2.5 rounded-xl text-sm text-gray-900 placeholder-gray-400" placeholder="••••••••" required>
+                                <input id="signup-password" name="password" type="password" autocomplete="new-password" class="form-input block w-full pl-10 pr-3 py-2.5 rounded-xl text-sm text-gray-900 placeholder-gray-400" placeholder="••••••••" required>
                             </div>
                         </div>
                         <!-- Confirm Password -->
@@ -167,7 +167,7 @@
                                 <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
                                     <i class="fas fa-lock text-gray-400 text-sm"></i>
                                 </div>
-                                <input id="signup-confirmpassword" type="password" class="form-input block w-full pl-10 pr-3 py-2.5 rounded-xl text-sm text-gray-900 placeholder-gray-400" placeholder="••••••••" required>
+                                <input id="signup-confirmpassword" name="confirm-password" type="password" autocomplete="new-password" class="form-input block w-full pl-10 pr-3 py-2.5 rounded-xl text-sm text-gray-900 placeholder-gray-400" placeholder="••••••••" required>
                             </div>
                         </div>
                     </div>
@@ -177,22 +177,22 @@
                         <label class="block text-[11px] font-bold text-gray-700 uppercase tracking-wide mb-3">Permissions</label>
 
                         <div class="space-y-2 bg-gray-50 p-4 rounded-xl border border-gray-100">
-                            <label class="flex items-start gap-3 cursor-pointer group">
-                                <input type="checkbox" class="mt-0.5 h-4 w-4 text-indigo-600 border-gray-300 rounded focus:ring-indigo-500 cursor-pointer">
-                                <span class="text-xs text-gray-600 group-hover:text-gray-900 transition"><i class="fas fa-university text-gray-400 w-4 text-center mr-1"></i> Allow Read-only Bank Connection</span>
+                            <label class="flex items-start gap-3 cursor-not-allowed">
+                                <input type="checkbox" disabled class="mt-0.5 h-4 w-4 text-indigo-600 border-gray-300 rounded">
+                                <span class="text-xs text-gray-500"><i class="fas fa-university text-gray-400 w-4 text-center mr-1"></i> Bank connection is not connected</span>
                             </label>
-                            <label class="flex items-start gap-3 cursor-pointer group">
-                                <input type="checkbox" class="mt-0.5 h-4 w-4 text-indigo-600 border-gray-300 rounded focus:ring-indigo-500 cursor-pointer">
-                                <span class="text-xs text-gray-600 group-hover:text-gray-900 transition"><i class="fas fa-bell text-gray-400 w-4 text-center mr-1"></i> Enable Push Notifications for Alerts</span>
+                            <label class="flex items-start gap-3 cursor-not-allowed">
+                                <input type="checkbox" disabled class="mt-0.5 h-4 w-4 text-indigo-600 border-gray-300 rounded">
+                                <span class="text-xs text-gray-500"><i class="fas fa-bell text-gray-400 w-4 text-center mr-1"></i> Push notifications unavailable offline</span>
                             </label>
                             <label class="flex items-start gap-3 cursor-pointer group pt-2 mt-2 border-t border-gray-200">
                                 <input type="checkbox" class="mt-0.5 h-4 w-4 text-indigo-600 border-gray-300 rounded focus:ring-indigo-500 cursor-pointer" required>
-                                <span class="text-xs text-gray-600 group-hover:text-gray-900 transition">I agree to the <a href="#terms" class="text-teal-600 hover:text-teal-500 font-semibold transition-colors text-decoration-none hover:underline">Terms of Service</a> & <a href="#privacy" class="text-teal-600 hover:text-teal-500 font-semibold transition-colors text-decoration-none hover:underline">Privacy Policy</a></span>
+                                <span class="text-xs text-gray-600 group-hover:text-gray-900 transition">I agree to the <a href="Index.html#terms" class="text-teal-600 hover:text-teal-500 font-semibold transition-colors text-decoration-none hover:underline">Terms of Service</a> & <a href="Index.html#privacy" class="text-teal-600 hover:text-teal-500 font-semibold transition-colors text-decoration-none hover:underline">Privacy Policy</a></span>
                             </label>
                         </div>
                     </div>
 
-                    <button type="submit" class="w-full flex justify-center items-center gap-2 py-4 px-4 mt-4 border border-transparent rounded-xl shadow-xl shadow-indigo-200 text-sm font-bold text-white bg-gradient-to-r from-indigo-600 to-indigo-700 hover:from-indigo-700 hover:to-indigo-805 transition transform hover:-translate-y-1 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2">
+                    <button type="submit" class="w-full flex justify-center items-center gap-2 py-4 px-4 mt-4 border border-transparent rounded-xl shadow-xl shadow-indigo-200 text-sm font-bold text-white bg-gradient-to-r from-indigo-600 to-indigo-700 hover:from-indigo-700 hover:to-indigo-800 transition transform hover:-translate-y-1 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2">
                         Create Account
                     </button>
                 </form>
@@ -205,8 +205,34 @@
     </main>
     <script src="spa.js" defer></script>
     <script>
-        document.querySelector('form').addEventListener('submit', (e) => {
+        const signupForm = document.querySelector('form');
+        const signupPassword = document.getElementById('signup-password');
+        const signupConfirmPassword = document.getElementById('signup-confirmpassword');
+        const validatePasswordMatch = () => {
+            signupConfirmPassword.setCustomValidity(
+                signupConfirmPassword.value && signupConfirmPassword.value !== signupPassword.value
+                    ? 'Passwords do not match.'
+                    : ''
+            );
+        };
+        signupPassword.addEventListener('input', validatePasswordMatch);
+        signupConfirmPassword.addEventListener('input', validatePasswordMatch);
+
+        signupForm.addEventListener('submit', (e) => {
             e.preventDefault();
+            validatePasswordMatch();
+            if (!signupForm.reportValidity()) return;
+            const fullName = document.getElementById('signup-fullname').value.trim();
+            const nameParts = fullName.split(/\s+/);
+            const profile = {
+                firstName: nameParts.shift() || '',
+                lastName: nameParts.join(' '),
+                username: document.getElementById('signup-username').value.trim(),
+                email: document.getElementById('signup-email').value.trim(),
+                createdAt: new Date().toISOString()
+            };
+            localStorage.setItem('expenseFlow_profile', JSON.stringify(profile));
+            // Passwords are never stored in this browser.
             window.location.href = 'DashBoard.html';
         });
     </script>

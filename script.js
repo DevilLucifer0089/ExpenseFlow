@@ -11,7 +11,10 @@ const AnalyticsApp = {
     // ========== STATE MANAGEMENT ==========
     state: {
         modalOpen: false,
-        chatHistory: []
+        chatHistory: [],
+        previousFocus: null,
+        closeTimer: null,
+        analyticsRangeDays: 30
     },
 
     initialized: false,
@@ -26,7 +29,16 @@ const AnalyticsApp = {
         if (this.initialized) return;
         this.initialized = true;
 
+        Object.keys(this.charts).forEach((key) => {
+            if (this.charts[key]) {
+                this.charts[key].destroy();
+                this.charts[key] = null;
+            }
+        });
+
         this.initializeCharts();
+        this.updateDateRange();
+        this.refreshFromLocalTransactions();
         this.setupEventListeners();
         this.loadChatHistory();
     },
@@ -36,6 +48,72 @@ const AnalyticsApp = {
         this.initSpendingChart();
         this.initWaterfallChart();
         this.initForecastChart();
+    },
+
+    updateDateRange: function() {
+        const filterLabel = document.getElementById('analytics-date-filter');
+        const description = document.getElementById('analytics-date-description');
+        const end = new Date();
+        const start = new Date(end);
+        start.setDate(start.getDate() - 29);
+        const format = (date) => date.toLocaleDateString('en-IN', {
+            day: 'numeric', month: 'short', year: 'numeric'
+        });
+        if (filterLabel) filterLabel.textContent = 'Last 30 days';
+        if (description) {
+            description.textContent = `Here's how your finances look from ${format(start)} to ${format(end)}.`;
+        }
+    },
+
+    refreshFromLocalTransactions: function() {
+        if (!document.getElementById('floating-chatbot-btn')) return;
+        const all = typeof window.getExpenseFlowTransactions === 'function' ? window.getExpenseFlowTransactions() : [];
+        const cutoff = this.state.analyticsRangeDays === Infinity ? 0 : Date.now() - this.state.analyticsRangeDays * 86400000;
+        const selected = all.filter((item) => Number(item.date) >= cutoff);
+        const categories = {};
+        let income = 0, expenses = 0;
+        selected.forEach((item) => {
+            const amount = Number(item.amount) || 0;
+            if (amount > 0) income += amount;
+            if (amount < 0) { const spent = Math.abs(amount); expenses += spent; categories[item.category || 'Other'] = (categories[item.category || 'Other'] || 0) + spent; }
+        });
+        const names = Object.keys(categories);
+        const colors = ['#2563EB', '#14B8A6', '#D97706', '#EF4444', '#8B5CF6', '#EC4899', '#64748B'];
+        if (this.charts.spending) {
+            this.charts.spending.data.labels = names.length ? names : ['No expense data'];
+            this.charts.spending.data.datasets[0].data = names.length ? names.map((name) => categories[name]) : [1];
+            this.charts.spending.data.datasets[0].backgroundColor = names.length ? names.map((_, index) => colors[index % colors.length]) : ['#E5E7EB'];
+            this.charts.spending.options.plugins.tooltip.callbacks.label = (context) => `${context.label}: ₹${Number(context.raw).toLocaleString('en-IN')}`;
+            this.charts.spending.update();
+        }
+        if (this.charts.waterfall) {
+            const top = Object.entries(categories).sort((a, b) => b[1] - a[1]).slice(0, 6);
+            let running = income;
+            const labels = ['Income', ...top.map(([name]) => name), 'Net balance'];
+            const data = [[0, income]];
+            top.forEach(([, amount]) => { const next = running - amount; data.push([running, Math.max(0, next)]); running = next; });
+            data.push([0, Math.max(0, income - expenses)]);
+            const palette = ['#10B981', ...top.map(() => '#EF4444'), '#10B981'];
+            this.charts.waterfall.data.labels = labels;
+            this.charts.waterfall.data.datasets[0].data = data;
+            this.charts.waterfall.data.datasets[0].backgroundColor = palette;
+            this.charts.waterfall.options.scales.y.max = Math.max(income, expenses, 1000) * 1.1;
+            this.charts.waterfall.update();
+        }
+        if (this.charts.forecast) {
+            const spanDays = Math.max(1, Math.min(this.state.analyticsRangeDays, 365));
+            const weeklyIncome = income / spanDays * 7, weeklyExpense = expenses / spanDays * 7;
+            const labels = Array.from({ length: 7 }, (_, index) => { const date = new Date(); date.setDate(date.getDate() + (index + 1) * 7); return date.toLocaleDateString('en-IN', { day: 'numeric', month: 'short' }); });
+            this.charts.forecast.data.labels = labels;
+            this.charts.forecast.data.datasets[0].data = labels.map((_, index) => weeklyIncome * (index + 1));
+            this.charts.forecast.data.datasets[1].data = labels.map((_, index) => weeklyExpense * (index + 1));
+            this.charts.forecast.update();
+        }
+        const label = document.getElementById('analytics-date-filter');
+        const description = document.getElementById('analytics-date-description');
+        const rangeText = this.state.analyticsRangeDays === Infinity ? 'All saved dates' : `Last ${this.state.analyticsRangeDays} days`;
+        if (label) label.textContent = rangeText;
+        if (description) description.textContent = `${selected.length} locally saved transactions · Income ${'₹' + income.toLocaleString('en-IN')} · Expenses ${'₹' + expenses.toLocaleString('en-IN')}. Forecasts are simple estimates from this period.`;
     },
 
     initSpendingChart: function() {
@@ -213,10 +291,16 @@ const AnalyticsApp = {
         const ctx = document.getElementById('forecast-chart');
         if (!ctx) return;
 
+        const forecastLabels = Array.from({ length: 7 }, (_, index) => {
+            const date = new Date();
+            date.setDate(date.getDate() + index * 5);
+            return date.toLocaleDateString('en-IN', { day: 'numeric', month: 'short' });
+        });
+
         this.charts.forecast = new Chart(ctx.getContext('2d'), {
             type: 'line',
             data: {
-                labels: ['1 Jul', '5 Jul', '10 Jul', '15 Jul', '20 Jul', '25 Jul', '30 Jul'],
+                labels: forecastLabels,
                 datasets: [{
                         label: 'Projected Income',
                         data: [40000, 41000, 42000, 42000, 43500, 44000, 45000],
@@ -302,7 +386,11 @@ const AnalyticsApp = {
 
         if (!modal || !modalContent) return;
 
+        this.state.previousFocus = document.activeElement;
+        clearTimeout(this.state.closeTimer);
+
         modal.style.display = 'flex';
+        modal.setAttribute('aria-hidden', 'false');
         modal.classList.remove('chatbot-modal-backdrop-exit');
         modalContent.classList.remove('chatbot-modal-exit');
         modal.classList.add('chatbot-modal-backdrop-enter');
@@ -331,10 +419,15 @@ const AnalyticsApp = {
 
         this.state.modalOpen = false;
 
-        setTimeout(() => {
+        this.state.closeTimer = setTimeout(() => {
             modal.style.display = 'none';
+            modal.setAttribute('aria-hidden', 'true');
             modal.classList.remove('chatbot-modal-backdrop-exit');
             modalContent.classList.remove('chatbot-modal-exit');
+            if (this.state.previousFocus && this.state.previousFocus.isConnected) {
+                this.state.previousFocus.focus();
+            }
+            this.state.closeTimer = null;
         }, 300);
     },
 
@@ -356,15 +449,9 @@ const AnalyticsApp = {
         const input = document.getElementById('modal-chat-input');
         if (input) input.value = '';
 
-        // Simulate AI response
+        // The sample assistant has no live AI/data service. Return a prepared reply.
         setTimeout(() => {
-            const responses = [
-                "That's a great question! Based on your spending patterns, I notice your food expenses have increased by 15% this month.",
-                "I can help with that! Your entertainment spending is trending upward. Would you like suggestions for optimization?",
-                "Looking at your data, your savings have increased by 12.5% - great job! Keep it up!",
-                "Your monthly growth is at 8.4%. This is a positive trend. Let me analyze your spending categories."
-            ];
-            const response = responses[Math.floor(Math.random() * responses.length)];
+            const response = "Sample reply: This assistant uses prepared responses and cannot access your saved transaction records.";
 
             this.state.chatHistory.push({
                 type: 'ai',
@@ -386,7 +473,7 @@ const AnalyticsApp = {
         messageDiv.className = 'flex items-end gap-3 justify-end';
         messageDiv.innerHTML = `
             <div class="bg-indigo-600 text-white rounded-2xl rounded-br-sm p-3 max-w-xs shadow-sm">
-                <p class="text-xs leading-relaxed font-medium">${this.escapeHtml(message)}</p>
+                <p class="text-sm leading-relaxed font-medium">${this.escapeHtml(message)}</p>
             </div>
         `;
 
@@ -411,7 +498,7 @@ const AnalyticsApp = {
                 <i class="fas fa-robot text-white text-xs"></i>
             </div>
             <div class="bg-gray-100 rounded-2xl rounded-tl-sm p-3.5 max-w-xs shadow-sm border border-gray-200">
-                <p class="text-xs text-gray-700 leading-relaxed font-medium">${this.escapeHtml(message)}</p>
+                <p class="text-sm text-gray-700 leading-relaxed font-medium">${this.escapeHtml(message)}</p>
             </div>
         `;
 
@@ -427,6 +514,29 @@ const AnalyticsApp = {
 
     // ========== EVENT LISTENERS ==========
     setupEventListeners: function() {
+        const dateButton = document.getElementById('analytics-date-btn');
+        if (dateButton && !dateButton.dataset.localWired) {
+            dateButton.dataset.localWired = 'true';
+            dateButton.addEventListener('click', () => {
+                const ranges = [30, 90, 365, Infinity];
+                const index = ranges.indexOf(this.state.analyticsRangeDays);
+                this.state.analyticsRangeDays = ranges[(index + 1) % ranges.length];
+                this.refreshFromLocalTransactions();
+            });
+        }
+        const exportButton = document.getElementById('analytics-export-btn');
+        if (exportButton && !exportButton.dataset.localWired) {
+            exportButton.dataset.localWired = 'true';
+            exportButton.addEventListener('click', () => {
+                const items = typeof window.getExpenseFlowTransactions === 'function' ? window.getExpenseFlowTransactions() : [];
+                const rows = [['Date', 'Description', 'Category', 'Amount'], ...items.map((item) => [new Date(Number(item.date)).toLocaleDateString('en-IN'), item.title, item.category, item.amount])];
+                if (window.ExpenseFlowLocal) window.ExpenseFlowLocal.downloadCsv('expenseflow-analytics.csv', rows);
+            });
+        }
+        if (!document.documentElement.dataset.analyticsDataListener) {
+            document.documentElement.dataset.analyticsDataListener = 'true';
+            window.addEventListener('expenseflow:transactions-updated', () => this.refreshFromLocalTransactions());
+        }
         // Floating button
         const floatingBtn = document.getElementById('floating-chatbot-btn');
         if (floatingBtn && !floatingBtn.dataset.listener) {
@@ -466,9 +576,33 @@ const AnalyticsApp = {
         const input = document.getElementById('modal-chat-input');
         if (input && !input.dataset.listener) {
             input.dataset.listener = 'true';
-            input.addEventListener('keypress', (e) => {
+            input.addEventListener('keydown', (e) => {
                 if (e.key === 'Enter') {
                     this.sendChatMessage(input.value);
+                }
+            });
+        }
+
+        if (!document.documentElement.dataset.chatbotEscapeListener) {
+            document.documentElement.dataset.chatbotEscapeListener = 'true';
+            document.addEventListener('keydown', (e) => {
+                if (!this.state.modalOpen) return;
+                if (e.key === 'Escape') {
+                    this.closeChatbotModal();
+                    return;
+                }
+                if (e.key === 'Tab') {
+                    const modal = document.getElementById('chatbot-modal');
+                    const focusable = modal ? modal.querySelectorAll('button:not([disabled]), input:not([disabled])') : [];
+                    const first = focusable[0];
+                    const last = focusable[focusable.length - 1];
+                    if (e.shiftKey && document.activeElement === first) {
+                        e.preventDefault();
+                        last.focus();
+                    } else if (!e.shiftKey && document.activeElement === last) {
+                        e.preventDefault();
+                        first.focus();
+                    }
                 }
             });
         }
@@ -498,7 +632,8 @@ const AnalyticsApp = {
         try {
             const saved = localStorage.getItem('chatHistory');
             if (saved) {
-                this.state.chatHistory = JSON.parse(saved);
+                const parsedHistory = JSON.parse(saved);
+                this.state.chatHistory = Array.isArray(parsedHistory) ? parsedHistory : [];
                 const messagesContainer = document.getElementById('modal-chat-messages');
                 if (messagesContainer) {
                     const welcomeMsg = messagesContainer.querySelector('.flex.items-start.gap-3');
@@ -508,10 +643,12 @@ const AnalyticsApp = {
                     if (welcomeMsg) messagesContainer.appendChild(welcomeMsg);
 
                     this.state.chatHistory.forEach(msg => {
+                        if (!msg || typeof msg !== 'object') return;
+                        const messageText = String(msg && msg.text ? msg.text : '');
                         if (msg.type === 'user') {
-                            this.displayUserMessage(msg.text);
+                            this.displayUserMessage(messageText);
                         } else if (msg.type === 'ai') {
-                            this.displayAIMessage(msg.text);
+                            this.displayAIMessage(messageText.startsWith('Sample reply:') ? messageText : `Saved sample reply: ${messageText}`);
                         }
                     });
 
@@ -553,6 +690,10 @@ const BudgetsApp = {
     initialized: false,
 
     init: function() {
+        if (window.LocalFrontendFeatures && document.getElementById('budget-category-grid')) {
+            window.LocalFrontendFeatures.initBudgets();
+            return;
+        }
         // Wire up adjustments accept buttons
         const acceptBtns = document.querySelectorAll('.adjustment-accept-btn');
         acceptBtns.forEach(btn => {
@@ -584,7 +725,7 @@ const BudgetsApp = {
                                 💡
                             </div>
                             <div>
-                                <p class="text-xs text-gray-805 leading-relaxed font-semibold">${text.replace(/</g, "&lt;").replace(/>/g, "&gt;")}</p>
+                                <p class="text-xs text-gray-800 leading-relaxed font-semibold">${text.replace(/</g, "&lt;").replace(/>/g, "&gt;")}</p>
                                 <span class="text-[9px] text-gray-400 font-bold block mt-2 uppercase tracking-wide">Just Now</span>
                             </div>
                         `;
@@ -617,6 +758,10 @@ const TripsApp = {
     initialized: false,
 
     init: function() {
+        if (window.LocalFrontendFeatures && document.getElementById('add-trip-expense-form')) {
+            window.LocalFrontendFeatures.initTrips();
+            return;
+        }
         // 1. Wire up split logic buttons toggle styles
         const splitBtns = document.querySelectorAll('.split-logic-btn');
         splitBtns.forEach(btn => {
@@ -636,16 +781,27 @@ const TripsApp = {
 
         // 2. Wire up category filter tabs highlight styles
         const filterTabs = document.querySelectorAll('.trip-filter-tab');
+        const tripExpensesList = document.getElementById('trip-expenses-list');
+        let activeTripFilter = 'all';
+        const applyTripFilter = () => {
+            if (!tripExpensesList) return;
+            Array.from(tripExpensesList.children).forEach((expense) => {
+                expense.classList.toggle('hidden', activeTripFilter !== 'all' && expense.dataset.category !== activeTripFilter);
+            });
+        };
         filterTabs.forEach(tab => {
             if (tab.dataset.listener) return;
             tab.dataset.listener = 'true';
             tab.addEventListener('click', function() {
+                    activeTripFilter = tab.dataset.filter || 'all';
                 filterTabs.forEach(t => {
-                    t.classList.remove('bg-indigo-600', 'text-white', 'border-indigo-605', 'border-indigo-600');
+                    t.classList.remove('bg-indigo-600', 'text-white', 'border-indigo-600');
                     t.classList.add('bg-white', 'text-gray-700', 'border-gray-300', 'hover:bg-gray-50');
                 });
                 tab.classList.remove('bg-white', 'text-gray-700', 'border-gray-300', 'hover:bg-gray-50');
                 tab.classList.add('bg-indigo-600', 'text-white', 'border-indigo-600');
+                    filterTabs.forEach(t => t.setAttribute('aria-pressed', String(t === tab)));
+                    applyTripFilter();
             });
         });
 
@@ -684,6 +840,11 @@ const TripsApp = {
                 if (list) {
                     const newDiv = document.createElement('div');
                     newDiv.className = 'bg-white rounded-lg p-3.5 border border-gray-200 shadow-xs hover:shadow-md transition duration-200';
+                    const categoryKey = category.toLowerCase();
+                    newDiv.dataset.category = categoryKey.includes('food') ? 'food' :
+                        categoryKey.includes('transport') ? 'transportation' :
+                        categoryKey.includes('accommodation') || categoryKey.includes('stay') ? 'stay' :
+                        categoryKey.includes('activit') ? 'activities' : 'others';
 
                     // Emoji select based on category
                     let emoji = '💸';
@@ -719,6 +880,7 @@ const TripsApp = {
                         </div>
                     `;
                     list.insertBefore(newDiv, list.firstChild);
+                    applyTripFilter();
                 }
                 form.reset();
             });
